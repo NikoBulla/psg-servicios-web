@@ -1,11 +1,50 @@
+// Año dinámico en el footer
 const yearEl = document.getElementById("year");
 if (yearEl) {
   yearEl.textContent = String(new Date().getFullYear());
 }
 
+// Ocultar placeholder cuando exista la imagen real
 document.querySelectorAll(".media-slot img").forEach((img) => {
   if (img.complete && img.naturalWidth > 0) {
     const placeholder = img.nextElementSibling;
     if (placeholder) placeholder.style.display = "none";
   }
 });
+
+// Efecto de sombra en la barra superior al hacer scroll
+const header = document.querySelector(".site-header");
+const onScroll = () => {
+  if (!header) return;
+  header.classList.toggle("scrolled", window.scrollY > 20);
+};
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+// Scroll Reveal suave y escalonado
+const targets = document.querySelectorAll(
+  ".hero-grid > div, .section-head, .card, .about-grid > div, .mv-box > div, .gallery-grid .media-slot, .contact-box > *"
+);
+
+targets.forEach((el) => el.classList.add("reveal"));
+
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.12 }
+);
+
+targets.forEach((el) => observer.observe(el));
+
+// Pequeño desfase escalonado dentro de grillas
+document
+  .querySelectorAll(".cards-grid .card, .gallery-grid .media-slot")
+  .forEach((el, index) => {
+    el.style.transitionDelay = `${index * 80}ms`;
+  });
