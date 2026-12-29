@@ -23,7 +23,7 @@ onScroll();
 
 // Scroll Reveal suave y escalonado
 const targets = document.querySelectorAll(
-  ".hero-grid > div, .section-head, .card, .about-grid > div, .mv-box > div, .gallery-grid .media-slot, .contact-box > *"
+  ".hero-grid > div, .section-head, .card, .about-grid > div, .mv-box > div, .gallery-track .media-slot, .contact-box > *"
 );
 
 targets.forEach((el) => el.classList.add("reveal"));
@@ -123,4 +123,35 @@ if (lightbox && lightboxImg && lightboxClose) {
       closeLightbox();
     }
   });
+}
+
+// Carrusel de galería (flechas izquierda/derecha)
+const galleryTrack = document.getElementById("gallery-track");
+const prevBtn = document.querySelector(".carousel-btn--prev");
+const nextBtn = document.querySelector(".carousel-btn--next");
+
+if (galleryTrack && prevBtn && nextBtn) {
+  const getScrollStep = () => {
+    const firstCard = galleryTrack.querySelector(".media-slot");
+    const gap = parseFloat(getComputedStyle(galleryTrack).gap) || 22;
+    return firstCard ? firstCard.getBoundingClientRect().width + gap : 340;
+  };
+
+  const updateButtons = () => {
+    const maxScroll = galleryTrack.scrollWidth - galleryTrack.clientWidth - 2;
+    prevBtn.disabled = galleryTrack.scrollLeft <= 2;
+    nextBtn.disabled = galleryTrack.scrollLeft >= maxScroll;
+  };
+
+  prevBtn.addEventListener("click", () => {
+    galleryTrack.scrollBy({ left: -getScrollStep(), behavior: "smooth" });
+  });
+
+  nextBtn.addEventListener("click", () => {
+    galleryTrack.scrollBy({ left: getScrollStep(), behavior: "smooth" });
+  });
+
+  galleryTrack.addEventListener("scroll", updateButtons, { passive: true });
+  window.addEventListener("resize", updateButtons, { passive: true });
+  updateButtons();
 }
