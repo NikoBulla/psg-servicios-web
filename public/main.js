@@ -48,3 +48,21 @@ document
   .forEach((el, index) => {
     el.style.transitionDelay = `${index * 80}ms`;
   });
+
+  // Copiar correo en contacto
+document.querySelectorAll(".btn-copy").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const text = btn.getAttribute("data-copy");
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      const prev = btn.textContent;
+      btn.textContent = "Copiado";
+      setTimeout(() => {
+        btn.textContent = prev;
+      }, 1600);
+    } catch {
+      btn.textContent = "Manual";
+    }
+  });
+});

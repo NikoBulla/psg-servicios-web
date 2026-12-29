@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "psgserviciosspa",
     "public": "public",
     "ignore": [
       "firebase.json",
